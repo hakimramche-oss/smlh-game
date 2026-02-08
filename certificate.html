@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diplôme SMLH - Sécurité</title>
+    <link rel="stylesheet" href="certificate.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Pinyon+Script&family=Montserrat:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* SMLH Specific Override */
+        .title {
+            color: #C5B358 !important;
+        }
+
+        /* Gold */
+        .border-frame {
+            border-color: #002366 !important;
+        }
+
+        /* Navy */
+        .recipient-name {
+            color: #002366 !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-container">
+        <div class="corner-decoration top-right"></div>
+        <div class="corner-decoration bottom-left"></div>
+        <div class="border-frame">
+            <div class="bg-wreath"><img src="assets/wreath.png" alt="" /></div>
+            <div class="content">
+                <header>
+                    <h1 class="title">DIPLÔME D'OR</h1>
+                    <h2 class="subtitle">EXCELLENCE - SÉCURITÉ - PRÉVENTION</h2>
+                </header>
+
+                <div class="recipient-section">
+                    <p class="awarded-to">Décerné à l'apprenti(e) :</p>
+                    <div class="recipient-name">EXPERT EN SÉCURITÉ</div>
+                </div>
+
+                <div class="body-text">
+                    <p>Pour avoir démontré une vigilance exemplaire et une maîtrise parfaite des règles de prévention
+                        électrique.</p>
+                    <p>Face aux dangers, vous avez su agir avec la rigueur et le sens des responsabilités dignes des
+                        plus grandes distinctions.</p>
+                    <p style="font-style: italic; margin-top: 15px;">"Honneur et Patrie - Service et Sécurité"</p>
+                </div>
+
+                <div class="details-row">
+                    <div class="detail-item">
+                        <span class="label">Fait à :</span>
+                        <span class="value handwriting">Narbonne</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">Date :</span>
+                        <span class="value" id="date-field"></span>
+                    </div>
+                </div>
+
+                <div class="footer-logos">
+                    <div class="logo-block left">
+                        <p class="logo-text">SMLH</p>
+                        <div class="logo-placeholder" style="border-color:#C5B358;">
+                            <span style="font-size:2rem; color:#C5B358;">★</span>
+                        </div>
+                    </div>
+                    <div class="qr-code-container">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=SMLH-GOLD-SAFETY"
+                            alt="QR Code" class="qr-code">
+                    </div>
+                    <div class="logo-block right">
+                        <p class="logo-text">BTP CFA</p>
+                        <div class="logo-placeholder">
+                            <img src="assets/logo_btp_cfa.png" alt="" class="real-logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="no-print" style="position:fixed; bottom:20px; right:20px;">
+        <button onclick="window.print()"
+            style="padding:15px 30px; font-size:1.2rem; background:#002366; color:#fff; border:2px solid #C5B358; cursor:pointer;">IMPRIMER
+            MON DIPLÔME</button>
+    </div>
+    <script>
+        document.getElementById('date-field').innerText = new Date().toLocaleDateString('fr-FR');
+    </script>
+</body>
+
+</html>

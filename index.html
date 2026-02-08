@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAND DÉFI SÉCURITÉ SMLH</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Background Industrial Environment -->
+    <div id="vignette"></div>
+
+    <!-- Main Device Container -->
+    <main id="device-casing">
+
+        <!-- Status Header (Top of the physical device) -->
+        <div class="device-header">
+            <div class="brand-plate">
+                <span>SMLH // SÉCURITÉ</span>
+            </div>
+
+            <div class="status-group">
+                <span style="color:var(--smlh-gold); font-size:0.8rem;">SYSTÈME:</span>
+                <div class="led-indicators">
+                    <div class="led" id="led-power"></div>
+                    <div class="led" id="led-warning"></div>
+                    <div class="led" id="led-data"></div>
+                </div>
+                <div id="audio-settings-container">
+                    <button id="sound-toggle" class="industrial-btn" style="padding: 5px 10px; font-size: 1rem;"
+                        title="Paramètres Audio">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                    <div id="audio-submenu" class="hidden"
+                        style="position:absolute; background:#111; padding:10px; border:1px solid #fff; z-index:100; right:20px; top:60px;">
+                        <div class="submenu-item">
+                            <span style="color:#fff; margin-right:10px;">MUSIQUE</span>
+                            <button id="music-mute-btn" class="industrial-btn"
+                                style="padding:2px 5px; font-size:0.8rem;">ON</button>
+                        </div>
+                        <div class="submenu-item" style="margin-top:5px;">
+                            <span style="color:#fff; margin-right:10px;">EFFETS</span>
+                            <button id="sfx-mute-btn" class="industrial-btn"
+                                style="padding:2px 5px; font-size:0.8rem;">ON</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- The Screen/Interface -->
+        <div id="screen-frame">
+            <div id="screen-glass">
+                <div id="transition-overlay" class="hidden"></div>
+
+                <!-- HUD Overlay (In-screen) -->
+                <div id="hud-overlay" class="hidden">
+                    <div class="hud-top">
+                        <div class="level-box">
+                            <span class="hud-label">SÉQUENCE</span>
+                            <span id="level-counter">01/10</span>
+                        </div>
+                        <div class="time-box">
+                            <span class="hud-label">TEMPS RESTANT</span>
+                            <span id="timer">05:00.00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Content Container -->
+                <div id="game-stage">
+                    <!-- MENU -->
+                    <div id="menu-view">
+                        <div class="logo-render">
+                            <h1>SÉCURITÉ ÉLECTRIQUE</h1>
+                            <p class="blink">DÉFI D'EXCELLENCE SMLH</p>
+                        </div>
+                        <div class="story-container">
+                            <p><strong>CITOYEN.NE,</strong></p>
+                            <p>L'électricité est une force vitale, mais aussi un danger invisible.
+                                La <strong>Société des Membres de la Légion d'Honneur</strong> vous met au défi.</p>
+                            <p>Votre mission :</p>
+                            <ul style="color:#ddd; list-style:square; margin-bottom:15px;">
+                                <li><strong>IDENTIFIER</strong> les installations défectueuses.</li>
+                                <li><strong>SÉCURISER</strong> les zones à risque.</li>
+                                <li><strong>PROUVER</strong> votre vigilance.</li>
+                            </ul>
+                            <p>Serez-vous à la hauteur de la <strong>Médaille d'Or</strong> ?</p>
+                        </div>
+                        <button id="start-btn" class="industrial-btn">COMMENCER L'ÉPREUVE</button>
+                    </div>
+
+                    <!-- DYNAMIC LEVEL CONTAINER -->
+                    <div id="level-view" class="hidden">
+                        <h2 id="task-instruction">INSTRUCTION</h2>
+                        <div id="puzzle-container"></div>
+                    </div>
+
+                    <!-- SUCCESS/FAIL SCREEN -->
+                    <div id="result-view" class="hidden">
+                        <h1 id="result-title">STATUS</h1>
+                        <div id="result-msg">...</div>
+                        <button id="retry-btn" class="industrial-btn" style="margin-top:20px;">NOUVELLE
+                            TENTATIVE</button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Physical Controls (Bottom) -->
+        <!-- Physical Controls (Bottom) -->
+        <div class="device-controls">
+            <button id="back-menu-btn" class="industrial-btn" style="font-size:0.8rem; padding: 5px 15px;">MENU
+                PRINCIPAL</button>
+            <button id="pause-btn" class="industrial-btn" style="font-size:0.8rem; padding: 5px 15px;">PAUSE</button>
+            <button id="abort-btn" class="industrial-btn"
+                style="background:var(--danger-red); border-color:#900; color:#fff;"><span>ARRÊT URGENCE</span></button>
+        </div>
+
+    </main>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" src="assets/ambient.mp3" loop></audio>
+    <audio id="sfx-success" src="assets/success.mp3"></audio>
+    <audio id="sfx-fail" src="assets/fail.mp3"></audio>
+    <audio id="sfx-click" src="assets/click.mp3"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

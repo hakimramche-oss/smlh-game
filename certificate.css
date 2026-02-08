@@ -1,0 +1,363 @@
+/* Base Styles */
+:root {
+    --gold-yellow: #FFED00;
+    --dark-grey: #4A4A4A;
+    --text-grey: #666;
+    --light-grey-bg: #f9f9f9;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Page Container (A4 Landscape) */
+.page-container {
+    width: 297mm;
+    height: 210mm;
+    background: white;
+    position: relative;
+    padding: 15mm;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    background-color: white;
+    overflow: hidden;
+    /* Keep decorative elements inside */
+}
+
+/* Decorative Yellow Border Frame */
+.border-frame {
+    width: 100%;
+    height: 100%;
+    border: 5mm solid var(--gold-yellow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* Grey Geometric Corners */
+.corner-decoration {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    z-index: 5;
+}
+
+.corner-decoration.top-right {
+    top: 0;
+    right: 0;
+    border-width: 0 100mm 100mm 0;
+    border-color: transparent var(--dark-grey) transparent transparent;
+    opacity: 0.1;
+    /* Subtle overlay */
+}
+
+/* For the actual sharp polygon look in the reference */
+.page-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, transparent 50%, #808080 50%);
+    z-index: 2;
+}
+
+.page-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #808080 50%, transparent 50%);
+    z-index: 2;
+}
+
+/* Wreath Background */
+.bg-wreath {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 80%;
+    opacity: 0.05;
+    z-index: -1;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 80 Q20 50 20 20 Q50 0 80 20 Q80 50 50 80 Z" fill="gray"/></svg>');
+    /* Placeholder if no real SVG */
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+/* Use a better pure CSS wreath approximation or image if possible */
+.bg-wreath svg {
+    display: none;
+    /* Hide the inline SVG for now if using background-image */
+}
+
+/* Content Layout */
+.content {
+    text-align: center;
+    width: 100%;
+    max-width: 85%;
+    z-index: 20;
+}
+
+/* Typography */
+header {
+    margin-bottom: 30px;
+}
+
+/* Fonts */
+.title {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    letter-spacing: 5px;
+    color: #333;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.subtitle {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 4px;
+    color: #555;
+    margin: 5px 0 0;
+    text-transform: uppercase;
+}
+
+.recipient-section {
+    margin: 20px 0;
+}
+
+.awarded-to {
+    font-size: 1rem;
+    color: #666;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.recipient-name {
+    font-family: 'Allura', cursive;
+    /* Updated font */
+    font-size: 5rem;
+    color: #444;
+    line-height: 1.2;
+    margin: 10px 0 30px;
+    font-weight: 400;
+}
+
+.body-text {
+    font-family: 'Allura', cursive;
+    font-size: 2rem;
+    /* Script needs to be larger */
+    line-height: 1.4;
+    color: #555;
+    max-width: 85%;
+    margin: 0 auto 30px;
+}
+
+.body-text p {
+    margin-bottom: 5px;
+}
+
+/* Details Row (Place, Date) */
+.details-row {
+    display: flex;
+    justify-content: space-between;
+    width: 80%;
+    margin: 0 auto 40px;
+    border-bottom: 1px dotted #ccc;
+    padding-bottom: 5px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.value {
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.value.handwriting {
+    font-family: 'Allura', cursive;
+    font-size: 2.2rem;
+}
+
+/* Footer Logos */
+.footer-logos {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    /* Align bottom */
+    width: 90%;
+    margin: 0 auto;
+}
+
+.logo-block {
+    text-align: center;
+    width: 30%;
+}
+
+.logo-text {
+    font-size: 1rem;
+    color: #444;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.logo-placeholder {
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Logos */
+.real-logo {
+    max-height: 80px;
+    max-width: 100%;
+    object-fit: contain;
+    /* Multiply blend mode to handle white backgrounds on logos if they aren't transparent */
+    mix-blend-mode: multiply;
+}
+
+/* Mock Graphics for Logos */
+.mock-logo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #777;
+    font-family: sans-serif;
+    font-weight: bold;
+}
+
+.mock-logo small {
+    font-size: 0.5rem;
+    font-weight: normal;
+}
+
+.b-shape {
+    width: 30px;
+    height: 15px;
+    background: #FFED00;
+    transform: skew(-20deg);
+    margin-bottom: 5px;
+    border: 1px solid #ccc;
+}
+
+.mock-logo-n {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.n-big {
+    font-size: 2.5rem;
+    font-weight: 900;
+    background: linear-gradient(to bottom, #d64789, #2dccd3);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.n-text {
+    font-size: 0.7rem;
+    line-height: 1;
+    text-align: left;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #444;
+}
+
+.qr-code {
+    width: 80px;
+    height: 80px;
+    mix-blend-mode: multiply;
+}
+
+/* Print Only Styles */
+@media print {
+    @page {
+        size: A4 landscape;
+        margin: 0;
+    }
+
+    body {
+        margin: 0;
+        background: white;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .page-container {
+        width: 100vw;
+        height: 100vh;
+        box-shadow: none;
+        margin: 0;
+        padding: 10mm;
+        /* Add safe margin for printer */
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    /* Boost contrast for print */
+    .bg-wreath {
+        opacity: 0.1;
+    }
+}
+
+/* UI Button */
+.no-print {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+}
+
+.no-print button {
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.no-print button:hover {
+    background: #555;
+    transform: translateY(-2px);
+}
